@@ -1,0 +1,59 @@
+[
+  {
+    "id": "cosmic-pulse",
+    "name": "Cosmic Pulse",
+    "tagline": "Zero-latency mobile utility hub with adaptive gesture controls.",
+    "description": "Cosmic Pulse brings flagship speed and clean dark-mode ergonomics to Android devices. Built from the ground up with hardware-accelerated transitions, offline-first caching, and zero background bloat.",
+    "version": "v1.4.0",
+    "platform": "mobile",
+    "accentColor": "#38bdf8",
+    "iconType": "sparkles",
+    "githubReleaseUrl": "https://github.com/cosmic-inc/cosmic-pulse/releases/latest",
+    "fileSize": "14.2 MB",
+    "releaseNotes": [
+      "Rebuilt motion engine for 120Hz OLED displays",
+      "Added adaptive gesture bar and haptic feedback presets",
+      "Reduced cold launch time by 42% across Android 13–15"
+    ],
+    "featured": true,
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "cosmic-theatre",
+    "name": "Cosmic Theatre",
+    "tagline": "Leanback 10-foot cinema interface engineered for Android TV.",
+    "description": "Designed specifically for living room displays and D-pad navigation, Cosmic Theatre delivers razor-sharp 4K HDR playback, instant frame-rate matching, and a distraction-free obsidian UI.",
+    "version": "v2.1.0",
+    "platform": "tv",
+    "accentColor": "#a855f7",
+    "iconType": "layers",
+    "githubReleaseUrl": "https://github.com/cosmic-inc/cosmic-theatre/releases/latest",
+    "fileSize": "18.8 MB",
+    "releaseNotes": [
+      "Instant D-pad focus engine with zero frame drops",
+      "Added automatic refresh-rate switching for 24fps and 60fps streams",
+      "Refined spatial glass overlays for 4K TV panels"
+    ],
+    "featured": true,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "cosmic-deck",
+    "name": "Cosmic Deck",
+    "tagline": "Keyboard-first workspace launcher and instant web command palette.",
+    "description": "Cosmic Deck runs directly in any modern browser with instant local persistence. Organize workspaces, launch deep links, and navigate workflows at the speed of thought without installing heavy desktop clients.",
+    "version": "v1.1.2",
+    "platform": "web",
+    "accentColor": "#6366f1",
+    "iconType": "terminal",
+    "githubReleaseUrl": "https://github.com/cosmic-inc/cosmic-deck/releases/latest",
+    "fileSize": "Web App",
+    "releaseNotes": [
+      "Added sub-millisecond fuzzy command search",
+      "Offline PWA caching with instant state sync",
+      "Full keyboard shortcut customization and export"
+    ],
+    "featured": false,
+    "updatedAt": "2026-11-18"
+  }
+]

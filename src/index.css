@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #04060d;
+    --glass-bg: rgba(12, 16, 28, 0.56);
+    --glass-bg-strong: rgba(10, 14, 24, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-highlight: rgba(255, 255, 255, 0.16);
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-obsidian);
+    overflow-x: clip;
+  }
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04060d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+  border: 2px solid #04060d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+/* Liquid-glass surfaces with hairline specular top highlight */
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(13, 17, 30, 0.62) 28%,
+    rgba(8, 11, 20, 0.72) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+    0 20px 50px -18px rgba(0, 0, 0, 0.75);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(12, 16, 29, 0.68) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 12px 36px -10px rgba(0, 0, 0, 0.75);
+}
+
+/* Animated rotating conic-gradient border via CSS @property */
+@keyframes cosmic-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.cosmic-conic-btn {
+  position: relative;
+  isolation: isolate;
+}
+
+.cosmic-conic-btn::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--angle),
+    rgba(56, 189, 248, 0.16) 0deg,
+    #38bdf8 55deg,
+    #ffffff 100deg,
+    #a855f7 155deg,
+    rgba(168, 85, 247, 0.12) 225deg,
+    rgba(56, 189, 248, 0.16) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cosmic-spin 5.5s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cosmic-conic-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0deg,
+    rgba(56, 189, 248, 0.28) 65deg,
+    rgba(255, 255, 255, 0.24) 105deg,
+    rgba(168, 85, 247, 0.28) 160deg,
+    transparent 230deg,
+    transparent 360deg
+  );
+  filter: blur(14px);
+  opacity: 0.65;
+  animation: cosmic-spin 5.5s linear infinite;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cosmic-conic-btn:hover::after {
+  opacity: 0.95;
+}
+
+/* Subtle conic highlight border for featured app cards */
+.cosmic-conic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    var(--card-accent, #38bdf8) 70deg,
+    rgba(255, 255, 255, 0.35) 110deg,
+    rgba(168, 85, 247, 0.55) 160deg,
+    rgba(255, 255, 255, 0.06) 240deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.42;
+  animation: cosmic-spin 9s linear infinite;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cosmic-conic-card:hover::before {
+  opacity: 0.85;
+}
+
+/* Pointer/touch radial spotlight glow tracking --x and --y */
+.spotlight-card {
+  --x: 50%;
+  --y: 50%;
+  --spotlight-color: rgba(56, 189, 248, 0.16);
+  --spotlight-border: rgba(56, 189, 248, 0.52);
+  position: relative;
+}
+
+.spotlight-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--x) var(--y),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    300px circle at var(--x) var(--y),
+    var(--spotlight-border),
+    rgba(255, 255, 255, 0.12) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.spotlight-card[data-spotlight='true'] .spotlight-surface,
+.spotlight-card[data-spotlight='true'] .spotlight-border {
+  opacity: 1;
+}
+
+/* GPU-composited drifting aurora glow orbs (transform + opacity only) */
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+    opacity: 0.62;
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.95);
+    opacity: 0.55;
+  }
+}
+
+.aurora-orb-a {
+  animation: aurora-drift-a 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-orb-b {
+  animation: aurora-drift-b 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Shimmer loading skeleton (transform-only) */
+@keyframes shimmer-slide {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.cosmic-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  animation: shimmer-slide 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll indicator subtle pulse */
+@keyframes scroll-dot {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, 10px, 0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+  }
+}
+
+.scroll-indicator-dot {
+  animation: scroll-dot 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-conic-btn::before,
+  .cosmic-conic-btn::after,
+  .cosmic-conic-card::before,
+  .aurora-orb-a,
+  .aurora-orb-b,
+  .cosmic-shimmer::after,
+  .scroll-indicator-dot {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
