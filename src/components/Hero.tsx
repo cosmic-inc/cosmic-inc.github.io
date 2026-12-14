@@ -95,7 +95,7 @@ export function Hero({ onGetStarted }: HeroProps) {
       {/* Interactive HTML5 Canvas Starfield */}
       <StarfieldCanvas />
 
-      {/* GPU-composited drifting aurora glow orbs */}
+      {/* GPU-composited drifting sunlit cloud & glacial sky orbs */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -104,20 +104,14 @@ export function Hero({ onGetStarted }: HeroProps) {
           className="aurora-orb-a absolute -top-28 left-1/2 h-[34rem] w-[34rem] -translate-x-[68%] rounded-full sm:h-[44rem] sm:w-[44rem]"
           style={{
             background:
-              'radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%)',
+              'radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(224, 244, 255, 0.24) 45%, transparent 72%)',
           }}
         />
         <div
-          className="aurora-orb-b absolute -bottom-32 left-1/2 h-[32rem] w-[32rem] -translate-x-[25%] rounded-full sm:h-[42rem] sm:w-[42rem]"
+          className="aurora-orb-b absolute -bottom-24 left-1/2 h-[32rem] w-[32rem] -translate-x-[25%] rounded-full sm:h-[42rem] sm:w-[42rem]"
           style={{
             background:
-              'radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, rgba(99, 102, 241, 0.06) 46%, transparent 72%)',
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-36"
-          style={{
-            background: 'linear-gradient(to bottom, transparent, #04060d)',
+              'radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(165, 222, 255, 0.22) 48%, transparent 74%)',
           }}
         />
       </div>
@@ -130,7 +124,7 @@ export function Hero({ onGetStarted }: HeroProps) {
             frost="medium"
             variant="pill"
             crystals={true}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 shadow-[0_0_32px_rgba(125,211,252,0.22)]"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 shadow-[0_12px_32px_rgba(8,48,88,0.22)]"
           >
             <CosmicLogoMark className="relative z-10 h-4 w-4" />
             <span className="relative z-10 font-display text-xs font-semibold tracking-[0.28em] text-white">
@@ -140,7 +134,7 @@ export function Hero({ onGetStarted }: HeroProps) {
         </div>
 
         {/* Step 2: Masked kinetic line-by-line headline */}
-        <h1 className="font-display text-[2.45rem] font-bold leading-[1.04] tracking-tightest text-white sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+        <h1 className="font-display text-[2.45rem] font-bold leading-[1.04] tracking-tightest text-[#06223d] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
           <span className="block overflow-hidden py-0.5">
             <span ref={line1Ref} className="block will-change-transform">
               Cosmic&apos;s apps,
@@ -149,7 +143,7 @@ export function Hero({ onGetStarted }: HeroProps) {
           <span className="block overflow-hidden py-0.5">
             <span
               ref={line2Ref}
-              className="block bg-gradient-to-b from-white via-white to-sky-200/80 bg-clip-text text-transparent will-change-transform"
+              className="block bg-gradient-to-b from-[#06223d] via-[#0b3963] to-[#13538c] bg-clip-text text-transparent will-change-transform"
             >
               now yours.
             </span>
@@ -158,7 +152,7 @@ export function Hero({ onGetStarted }: HeroProps) {
 
         <p
           ref={sublineRef}
-          className="mt-5 max-w-md text-base font-normal tracking-tight text-slate-300/85 sm:mt-6 sm:text-xl"
+          className="mt-5 max-w-md text-base font-medium tracking-tight text-[#0a2f52]/85 sm:mt-6 sm:text-xl"
         >
           Fast, clean, built for every screen.
         </p>
@@ -195,7 +189,7 @@ export function Hero({ onGetStarted }: HeroProps) {
         className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 sm:bottom-8"
       >
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-8 w-5 justify-center rounded-full border border-white/30 bg-sky-100/10 pt-1.5 backdrop-blur-md">
+          <div className="flex h-8 w-5 justify-center rounded-full border border-white/75 bg-white/25 pt-1.5 shadow-[0_4px_14px_rgba(8,48,88,0.2)] backdrop-blur-md">
             <span className="scroll-indicator-dot h-1.5 w-1 rounded-full bg-white" />
           </div>
         </div>

@@ -49,7 +49,7 @@ export function AppDetailModal({ app, onClose }: AppDetailModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#02040a]/75 p-3 backdrop-blur-md sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#082c50]/45 p-3 backdrop-blur-md sm:items-center sm:p-6"
         >
           <motion.div
             key={app.id}

@@ -114,7 +114,7 @@ export function AppsSection({ onSelectApp }: AppsSectionProps) {
         <div className="overflow-hidden py-1">
           <h2
             ref={headingRef}
-            className="font-display text-3xl font-bold tracking-tightest text-white will-change-transform sm:text-5xl"
+            className="font-display text-3xl font-bold tracking-tightest text-[#06223d] will-change-transform sm:text-5xl"
           >
             Apps
           </h2>

@@ -10,17 +10,15 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --bg-obsidian: #04060d;
-    --glass-bg: rgba(12, 16, 28, 0.56);
-    --glass-bg-strong: rgba(10, 14, 24, 0.78);
-    --glass-border: rgba(255, 255, 255, 0.09);
-    --glass-highlight: rgba(255, 255, 255, 0.16);
+    color-scheme: light;
+    --bg-sky-top: #55acee;
+    --bg-sky-mid: #8fd2fc;
+    --bg-sky-low: #62b6f2;
   }
 
   html {
-    background-color: var(--bg-obsidian);
-    color: #ffffff;
+    background-color: #7cc6f8;
+    color: #06223d;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
   }
@@ -28,7 +26,13 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--bg-obsidian);
+    background-color: #7cc6f8;
+    background-image:
+      radial-gradient(900px 560px at 16% 12%, rgba(255, 255, 255, 0.42), transparent 68%),
+      radial-gradient(820px 520px at 86% 24%, rgba(196, 236, 255, 0.46), transparent 65%),
+      radial-gradient(960px 640px at 50% 88%, rgba(52, 146, 224, 0.36), transparent 70%),
+      linear-gradient(180deg, #58aef0 0%, #8cd0fc 32%, #b5e3fe 60%, #7ec7f8 84%, #57acee 100%);
+    background-attachment: fixed;
     overflow-x: clip;
   }
 }
@@ -40,37 +44,37 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #04060d;
+  background: #7cc6f8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(8, 45, 82, 0.28);
   border-radius: 9999px;
-  border: 2px solid #04060d;
+  border: 2px solid #7cc6f8;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.42);
+  background: rgba(8, 45, 82, 0.48);
 }
 
 /* Frozen Glass Design System (5-layer glacial surface, micro-frost grain, edge crystals, active pill) */
 @layer components {
   .frozen-surface {
     --frost-bg-top: rgba(235, 248, 255, 0.35);
-    --frost-bg-mid: rgba(185, 226, 250, 0.24);
-    --frost-bg-bottom: rgba(135, 195, 232, 0.28);
+    --frost-bg-mid: rgba(74, 152, 210, 0.34);
+    --frost-bg-bottom: rgba(48, 124, 186, 0.38);
     --frost-blur: 18px;
-    --frost-border: rgba(255, 255, 255, 0.72);
-    --frost-shadow-top: rgba(255, 255, 255, 0.82);
-    --frost-shadow-bottom: rgba(118, 202, 255, 0.38);
-    --frost-halo: rgba(215, 244, 255, 0.22);
+    --frost-border: rgba(255, 255, 255, 0.8);
+    --frost-shadow-top: rgba(255, 255, 255, 0.88);
+    --frost-shadow-bottom: rgba(135, 214, 255, 0.45);
+    --frost-halo: rgba(215, 244, 255, 0.24);
     --mouse-x: 50%;
     --mouse-y: 50%;
 
     position: relative;
     isolation: isolate;
     color: #ffffff;
-    text-shadow: 0 1px 4px rgba(10, 35, 55, 0.6);
+    text-shadow: 0 1px 4px rgba(10, 35, 55, 0.65);
     background-image: linear-gradient(
       155deg,
       var(--frost-bg-top) 0%,
@@ -84,36 +88,36 @@
       inset 0 1.5px 2px 0 var(--frost-shadow-top),
       inset 0 -3px 10px 0 var(--frost-shadow-bottom),
       inset 0 0 22px 2px var(--frost-halo),
-      0 14px 36px -14px rgba(2, 14, 30, 0.68);
+      0 14px 34px -10px rgba(8, 48, 88, 0.38);
   }
 
   .frozen-frost-light {
-    --frost-bg-top: rgba(235, 248, 255, 0.16);
-    --frost-bg-mid: rgba(175, 220, 248, 0.11);
-    --frost-bg-bottom: rgba(135, 195, 232, 0.13);
-    --frost-blur: 15px;
-    --frost-border: rgba(255, 255, 255, 0.52);
-    --frost-shadow-top: rgba(255, 255, 255, 0.62);
-    --frost-shadow-bottom: rgba(118, 202, 255, 0.26);
-    --frost-halo: rgba(215, 244, 255, 0.12);
+    --frost-bg-top: rgba(235, 248, 255, 0.24);
+    --frost-bg-mid: rgba(34, 96, 152, 0.44);
+    --frost-bg-bottom: rgba(20, 74, 128, 0.48);
+    --frost-blur: 16px;
+    --frost-border: rgba(255, 255, 255, 0.68);
+    --frost-shadow-top: rgba(255, 255, 255, 0.78);
+    --frost-shadow-bottom: rgba(125, 210, 255, 0.34);
+    --frost-halo: rgba(215, 244, 255, 0.16);
   }
 
   .frozen-frost-medium {
     --frost-bg-top: rgba(235, 248, 255, 0.35);
-    --frost-bg-mid: rgba(185, 226, 250, 0.24);
-    --frost-bg-bottom: rgba(135, 195, 232, 0.28);
+    --frost-bg-mid: rgba(74, 152, 210, 0.34);
+    --frost-bg-bottom: rgba(48, 124, 186, 0.38);
     --frost-blur: 18px;
-    --frost-border: rgba(255, 255, 255, 0.72);
+    --frost-border: rgba(255, 255, 255, 0.8);
   }
 
   .frozen-frost-heavy {
-    --frost-bg-top: rgba(242, 251, 255, 0.44);
-    --frost-bg-mid: rgba(196, 234, 255, 0.32);
-    --frost-bg-bottom: rgba(145, 208, 245, 0.34);
+    --frost-bg-top: rgba(242, 251, 255, 0.42);
+    --frost-bg-mid: rgba(52, 132, 194, 0.44);
+    --frost-bg-bottom: rgba(28, 102, 168, 0.48);
     --frost-blur: 22px;
-    --frost-border: rgba(255, 255, 255, 0.86);
-    --frost-shadow-top: rgba(255, 255, 255, 0.92);
-    --frost-shadow-bottom: rgba(125, 212, 255, 0.46);
+    --frost-border: rgba(255, 255, 255, 0.9);
+    --frost-shadow-top: rgba(255, 255, 255, 0.94);
+    --frost-shadow-bottom: rgba(135, 218, 255, 0.5);
     --frost-halo: rgba(225, 248, 255, 0.28);
   }
 
@@ -194,15 +198,15 @@
   .frozen-pill-active {
     background: radial-gradient(
       115% 105% at 50% 16%,
-      rgba(255, 255, 255, 0.58) 0%,
-      rgba(208, 238, 255, 0.34) 52%,
-      rgba(138, 202, 242, 0.3) 100%
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(165, 222, 255, 0.38) 52%,
+      rgba(76, 158, 218, 0.42) 100%
     );
-    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
     box-shadow:
-      inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
       inset 0 -2px 8px rgba(105, 198, 255, 0.42),
-      0 4px 16px -4px rgba(10, 35, 65, 0.48);
+      0 4px 14px -3px rgba(8, 42, 78, 0.38);
   }
 
   /* Graceful fallback when backdrop-filter is unsupported */

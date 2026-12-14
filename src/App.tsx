@@ -98,7 +98,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#04060d] text-white">
+      <div className="relative min-h-screen text-[#06223d]">
         <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
         <main>

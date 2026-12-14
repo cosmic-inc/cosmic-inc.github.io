@@ -14,9 +14,9 @@ interface Star {
 const STAR_COLORS = [
   '255, 255, 255',
   '255, 255, 255',
+  '240, 249, 255',
   '224, 242, 254',
-  '125, 211, 252',
-  '216, 180, 254',
+  '186, 230, 253',
 ];
 
 export function StarfieldCanvas() {
