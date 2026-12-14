@@ -1,6 +1,8 @@
+import { type PointerEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Github } from 'lucide-react';
 import { BRAND_NAME, GITHUB_ORG_URL } from '../config';
+import { FrozenButton, FrozenNavBar, type FrozenNavItem } from './ui/frozen';
 
 export type NavSection = 'home' | 'apps';
 
@@ -9,7 +11,7 @@ interface NavbarProps {
   onNavigate: (section: NavSection) => void;
 }
 
-const NAV_ITEMS: { id: NavSection; label: string }[] = [
+const NAV_ITEMS: FrozenNavItem<NavSection>[] = [
   { id: 'home', label: 'Home' },
   { id: 'apps', label: 'Apps' },
 ];
@@ -65,73 +67,67 @@ export function CosmicLogoMark({ className = 'h-4 w-4' }: { className?: string }
 }
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
+  const handleLinkPointerMove = (e: PointerEvent<HTMLAnchorElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
+  const handleLinkPointerLeave = (e: PointerEvent<HTMLAnchorElement>) => {
+    e.currentTarget.style.setProperty('--mouse-x', '50%');
+    e.currentTarget.style.setProperty('--mouse-y', '50%');
+  };
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:top-5">
-      <motion.nav
-        aria-label="Primary Navigation"
+      <motion.div
         initial={{ opacity: 0, y: -16, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto liquid-glass-pill flex items-center gap-1 rounded-full px-2 py-1.5 sm:gap-2 sm:px-2.5"
+        className="pointer-events-auto"
       >
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-          aria-label="COSMIC Home"
-          className="group flex items-center gap-2 rounded-full px-2.5 py-1.5 text-left transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
-        >
-          <CosmicLogoMark className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-45 sm:h-[18px] sm:w-[18px]" />
-          <span className="font-display text-xs font-semibold tracking-[0.2em] text-white sm:text-[13px]">
-            {BRAND_NAME}
-          </span>
-        </button>
-
-        <span className="h-4 w-px bg-white/10" aria-hidden="true" />
-
-        <div className="flex items-center gap-0.5 sm:gap-1" role="list">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 sm:px-4 sm:text-[13px] ${
-                  isActive ? 'text-white' : 'text-slate-300/75 hover:text-white'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-capsule"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 420,
-                      damping: 32,
-                      mass: 0.8,
-                    }}
-                    className="absolute inset-0 rounded-full border border-white/15 bg-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <span className="h-4 w-px bg-white/10" aria-hidden="true" />
-
-        <a
-          href={GITHUB_ORG_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="COSMIC on GitHub"
-          title="COSMIC on GitHub"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-slate-300/80 transition-colors duration-200 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
-        >
-          <Github className="h-4 w-4" />
-        </a>
-      </motion.nav>
+        <FrozenNavBar
+          items={NAV_ITEMS}
+          activeId={activeSection}
+          onSelect={onNavigate}
+          layoutId="nav-active-capsule"
+          ariaLabel="Primary Navigation"
+          frost="medium"
+          crystals={true}
+          className="px-2 py-1.5 sm:gap-2 sm:px-2.5"
+          leading={
+            <FrozenButton
+              frost="light"
+              crystals={false}
+              variant="pill"
+              onClick={() => onNavigate('home')}
+              aria-label="COSMIC Home"
+              className="group !border-white/30 px-2.5 py-1.5 text-left"
+              icon={
+                <CosmicLogoMark className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-45 sm:h-[18px] sm:w-[18px]" />
+              }
+            >
+              <span className="font-display text-xs font-semibold tracking-[0.2em] text-white sm:text-[13px]">
+                {BRAND_NAME}
+              </span>
+            </FrozenButton>
+          }
+          trailing={
+            <a
+              href={GITHUB_ORG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="COSMIC on GitHub"
+              title="COSMIC on GitHub"
+              onPointerMove={handleLinkPointerMove}
+              onPointerLeave={handleLinkPointerLeave}
+              className="frozen-surface frozen-btn frozen-frost-light relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full !border-white/35 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/90"
+            >
+              <Github className="relative z-10 h-4 w-4" />
+            </a>
+          }
+        />
+      </motion.div>
     </header>
   );
 }

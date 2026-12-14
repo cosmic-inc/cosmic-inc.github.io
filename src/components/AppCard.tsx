@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import { motion, useMotionValue, useSpring, type MotionStyle } from 'framer-motion';
 import { ArrowUpRight, Download, Info } from 'lucide-react';
 import type { CosmicApp } from '../types/app';
 import { getPlatformMeta, hexToRgba } from '../utils/appHelpers';
 import { AppIcon } from './AppIcon';
+import { FrozenButton, FrozenCrystals } from './ui/frozen';
 
 interface AppCardProps {
   app: CosmicApp;
@@ -48,10 +49,21 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
     rawRotateY.set(0);
   };
 
+  const handleActionPointerMove = (e: PointerEvent<HTMLAnchorElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
+  const handleActionPointerLeave = (e: PointerEvent<HTMLAnchorElement>) => {
+    e.currentTarget.style.setProperty('--mouse-x', '50%');
+    e.currentTarget.style.setProperty('--mouse-y', '50%');
+  };
+
   const platform = getPlatformMeta(app.platform);
-  const accentGlow = hexToRgba(app.accentColor, 0.22);
-  const spotlightSurface = hexToRgba(app.accentColor, 0.14);
-  const spotlightBorder = hexToRgba(app.accentColor, 0.6);
+  const accentGlow = hexToRgba(app.accentColor, 0.28);
+  const spotlightSurface = hexToRgba(app.accentColor, 0.16);
+  const spotlightBorder = hexToRgba(app.accentColor, 0.72);
 
   const cardStyle = {
     '--card-accent': app.accentColor,
@@ -90,10 +102,12 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
       onTouchEnd={() => setSpotlightActive(false)}
       data-spotlight={spotlightActive ? 'true' : 'false'}
       style={cardStyle}
-      className={`spotlight-card liquid-glass group flex h-full flex-col justify-between rounded-[26px] p-5 will-change-transform sm:p-6 ${
-        app.featured ? 'cosmic-conic-card' : ''
-      }`}
+      className="spotlight-card frozen-surface frozen-frost-light group flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 will-change-transform sm:p-6"
     >
+      {/* Frozen Glass edge ice crystals & featured conic halo */}
+      <FrozenCrystals subtle />
+      {app.featured && <span className="cosmic-conic-ring" aria-hidden="true" />}
+
       {/* Dynamic pointer/touch spotlight layers */}
       <span className="spotlight-surface" aria-hidden="true" />
       <span className="spotlight-border" aria-hidden="true" />
@@ -109,15 +123,14 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
           />
 
           <div className="flex flex-wrap items-center justify-end gap-1.5">
-            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-slate-200">
+            <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white">
               {platform.label}
             </span>
             <span
-              className="inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-tight"
+              className="inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-tight text-white"
               style={{
-                borderColor: hexToRgba(app.accentColor, 0.35),
-                backgroundColor: hexToRgba(app.accentColor, 0.12),
-                color: '#ffffff',
+                borderColor: hexToRgba(app.accentColor, 0.55),
+                backgroundColor: hexToRgba(app.accentColor, 0.22),
               }}
             >
               {app.version}
@@ -129,18 +142,18 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
           <h3 className="font-display text-xl font-semibold tracking-tight text-white">
             {app.name}
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-300/80">
+          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-sky-50/85">
             {app.tagline}
           </p>
         </div>
       </div>
 
-      {/* Bottom Metadata + Actions */}
+      {/* Bottom Metadata + Frozen Glass Actions */}
       <div className="relative z-10 mt-6 pt-4">
-        <div className="mb-4 flex items-center justify-between border-t border-white/[0.07] pt-3.5 text-xs text-slate-400">
+        <div className="mb-4 flex items-center justify-between border-t border-white/20 pt-3.5 text-xs text-sky-100/80">
           <span>Release {app.updatedAt}</span>
           {app.fileSize && (
-            <span className="rounded-md bg-white/[0.04] px-2 py-0.5 font-medium text-slate-300">
+            <span className="rounded-md border border-white/20 bg-white/10 px-2 py-0.5 font-medium text-white">
               {app.fileSize}
             </span>
           )}
@@ -151,26 +164,29 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
             href={app.githubReleaseUrl}
             target="_blank"
             rel="noopener noreferrer"
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.1] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-white/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/75 sm:text-sm"
+            whileTap={{ scale: 0.96 }}
+            onPointerMove={handleActionPointerMove}
+            onPointerLeave={handleActionPointerLeave}
+            className="frozen-surface frozen-btn frozen-crystals frozen-frost-medium relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-4 py-2.5 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/90 sm:text-sm"
             style={{
-              boxShadow: `0 10px 26px -12px ${accentGlow}, inset 0 1px 0 rgba(255,255,255,0.22)`,
+              boxShadow: `0 12px 26px -12px ${accentGlow}, inset 0 1.5px 2px rgba(255,255,255,0.82), inset 0 -3px 10px rgba(118,202,255,0.36)`,
             }}
           >
-            <Download className="h-3.5 w-3.5 shrink-0" />
-            <span>Download</span>
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
+            <Download className="relative z-10 h-3.5 w-3.5 shrink-0" />
+            <span className="relative z-10">Download</span>
+            <ArrowUpRight className="relative z-10 h-3.5 w-3.5 shrink-0 opacity-85" />
           </motion.a>
 
-          <motion.button
-            type="button"
+          <FrozenButton
+            frost="light"
+            crystals={true}
+            variant="pill"
             onClick={() => onSelectDetails(app)}
-            whileTap={{ scale: 0.96 }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-medium text-slate-200 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/75 sm:text-sm"
+            icon={<Info className="h-3.5 w-3.5 shrink-0 opacity-90" />}
+            className="px-3.5 py-2.5 text-xs sm:text-sm"
           >
-            <Info className="h-3.5 w-3.5 shrink-0 opacity-75" />
-            <span>Details</span>
-          </motion.button>
+            Details
+          </FrozenButton>
         </div>
       </div>
     </motion.article>

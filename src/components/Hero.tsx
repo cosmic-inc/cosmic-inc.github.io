@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ArrowDownRight } from 'lucide-react';
 import { CosmicLogoMark } from './Navbar';
 import { StarfieldCanvas } from './StarfieldCanvas';
+import { FrozenButton, FrozenCard } from './ui/frozen';
 
 interface HeroProps {
   onGetStarted: () => void;
@@ -71,7 +72,7 @@ export function Hero({ onGetStarted }: HeroProps) {
     return () => ctx.revert();
   }, []);
 
-  const handleMagneticMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+  const handleMagneticMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
@@ -123,14 +124,19 @@ export function Hero({ onGetStarted }: HeroProps) {
 
       {/* Hero Foreground Content */}
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-        {/* Step 1: Minimal glowing COSMIC wordmark badge */}
+        {/* Step 1: Minimal glowing COSMIC wordmark badge in Frozen Glass */}
         <div ref={badgeRef} className="mb-7 sm:mb-8">
-          <div className="liquid-glass-pill inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 shadow-[0_0_32px_rgba(56,189,248,0.16)]">
-            <CosmicLogoMark className="h-4 w-4" />
-            <span className="bg-gradient-to-r from-white via-sky-100 to-purple-200 bg-clip-text font-display text-xs font-semibold tracking-[0.28em] text-transparent">
+          <FrozenCard
+            frost="medium"
+            variant="pill"
+            crystals={true}
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 shadow-[0_0_32px_rgba(125,211,252,0.22)]"
+          >
+            <CosmicLogoMark className="relative z-10 h-4 w-4" />
+            <span className="relative z-10 font-display text-xs font-semibold tracking-[0.28em] text-white">
               COSMIC
             </span>
-          </div>
+          </FrozenCard>
         </div>
 
         {/* Step 2: Masked kinetic line-by-line headline */}
@@ -157,23 +163,29 @@ export function Hero({ onGetStarted }: HeroProps) {
           Fast, clean, built for every screen.
         </p>
 
-        {/* Step 3: Rotating conic-gradient liquid-glass CTA */}
+        {/* Step 3: Rotating conic-gradient Frozen Glass CTA */}
         <div ref={ctaWrapRef} className="mt-9 sm:mt-11">
-          <motion.button
-            type="button"
-            onClick={onGetStarted}
+          <motion.div
             onPointerMove={handleMagneticMove}
             onPointerLeave={resetMagnetic}
             onPointerCancel={resetMagnetic}
             style={{ x: smoothX, y: smoothY }}
             whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="cosmic-conic-btn group relative inline-flex items-center gap-2.5 rounded-full bg-[#090d1a]/85 px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-[0_16px_40px_-12px_rgba(56,189,248,0.35)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/80 sm:px-8 sm:py-4 sm:text-base"
+            className="cosmic-conic-btn inline-flex rounded-full"
           >
-            <span className="relative z-10">Get Started</span>
-            <ArrowDownRight className="relative z-10 h-4 w-4 text-sky-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 sm:h-[18px] sm:w-[18px]" />
-          </motion.button>
+            <FrozenButton
+              frost="heavy"
+              crystals={true}
+              variant="pill"
+              onClick={onGetStarted}
+              className="group px-7 py-3.5 text-sm tracking-tight sm:px-8 sm:py-4 sm:text-base"
+            >
+              <span>Get Started</span>
+              <ArrowDownRight className="h-4 w-4 text-sky-100 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 sm:h-[18px] sm:w-[18px]" />
+            </FrozenButton>
+          </motion.div>
         </div>
       </div>
 
@@ -183,8 +195,8 @@ export function Hero({ onGetStarted }: HeroProps) {
         className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 sm:bottom-8"
       >
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-8 w-5 justify-center rounded-full border border-white/15 bg-white/[0.03] pt-1.5 backdrop-blur-md">
-            <span className="scroll-indicator-dot h-1.5 w-1 rounded-full bg-sky-300/90" />
+          <div className="flex h-8 w-5 justify-center rounded-full border border-white/30 bg-sky-100/10 pt-1.5 backdrop-blur-md">
+            <span className="scroll-indicator-dot h-1.5 w-1 rounded-full bg-white" />
           </div>
         </div>
       </div>

@@ -53,35 +53,177 @@
   background: rgba(56, 189, 248, 0.42);
 }
 
-/* Liquid-glass surfaces with hairline specular top highlight */
-.liquid-glass {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(13, 17, 30, 0.62) 28%,
-    rgba(8, 11, 20, 0.72) 100%
-  );
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
-    0 20px 50px -18px rgba(0, 0, 0, 0.75);
-}
+/* Frozen Glass Design System (5-layer glacial surface, micro-frost grain, edge crystals, active pill) */
+@layer components {
+  .frozen-surface {
+    --frost-bg-top: rgba(235, 248, 255, 0.35);
+    --frost-bg-mid: rgba(185, 226, 250, 0.24);
+    --frost-bg-bottom: rgba(135, 195, 232, 0.28);
+    --frost-blur: 18px;
+    --frost-border: rgba(255, 255, 255, 0.72);
+    --frost-shadow-top: rgba(255, 255, 255, 0.82);
+    --frost-shadow-bottom: rgba(118, 202, 255, 0.38);
+    --frost-halo: rgba(215, 244, 255, 0.22);
+    --mouse-x: 50%;
+    --mouse-y: 50%;
 
-.liquid-glass-pill {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(12, 16, 29, 0.68) 100%
-  );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    0 12px 36px -10px rgba(0, 0, 0, 0.75);
+    position: relative;
+    isolation: isolate;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(10, 35, 55, 0.6);
+    background-image: linear-gradient(
+      155deg,
+      var(--frost-bg-top) 0%,
+      var(--frost-bg-mid) 48%,
+      var(--frost-bg-bottom) 100%
+    );
+    backdrop-filter: blur(var(--frost-blur)) saturate(165%) brightness(1.06);
+    -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(165%) brightness(1.06);
+    border: 1.5px solid var(--frost-border);
+    box-shadow:
+      inset 0 1.5px 2px 0 var(--frost-shadow-top),
+      inset 0 -3px 10px 0 var(--frost-shadow-bottom),
+      inset 0 0 22px 2px var(--frost-halo),
+      0 14px 36px -14px rgba(2, 14, 30, 0.68);
+  }
+
+  .frozen-frost-light {
+    --frost-bg-top: rgba(235, 248, 255, 0.16);
+    --frost-bg-mid: rgba(175, 220, 248, 0.11);
+    --frost-bg-bottom: rgba(135, 195, 232, 0.13);
+    --frost-blur: 15px;
+    --frost-border: rgba(255, 255, 255, 0.52);
+    --frost-shadow-top: rgba(255, 255, 255, 0.62);
+    --frost-shadow-bottom: rgba(118, 202, 255, 0.26);
+    --frost-halo: rgba(215, 244, 255, 0.12);
+  }
+
+  .frozen-frost-medium {
+    --frost-bg-top: rgba(235, 248, 255, 0.35);
+    --frost-bg-mid: rgba(185, 226, 250, 0.24);
+    --frost-bg-bottom: rgba(135, 195, 232, 0.28);
+    --frost-blur: 18px;
+    --frost-border: rgba(255, 255, 255, 0.72);
+  }
+
+  .frozen-frost-heavy {
+    --frost-bg-top: rgba(242, 251, 255, 0.44);
+    --frost-bg-mid: rgba(196, 234, 255, 0.32);
+    --frost-bg-bottom: rgba(145, 208, 245, 0.34);
+    --frost-blur: 22px;
+    --frost-border: rgba(255, 255, 255, 0.86);
+    --frost-shadow-top: rgba(255, 255, 255, 0.92);
+    --frost-shadow-bottom: rgba(125, 212, 255, 0.46);
+    --frost-halo: rgba(225, 248, 255, 0.28);
+  }
+
+  /* Layer 3: Micro-Frost Surface Grain (inline SVG feTurbulence fractal noise) */
+  .frozen-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.28;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23fg)' opacity='0.9'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    z-index: 1;
+  }
+
+  /* Layer 4: Edge Ice Crystals & Frost Cracks anchored to corners */
+  .frozen-crystals::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.78;
+    z-index: 2;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52' fill='none'%3E%3Cg stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M4 18 L18 10 M11 14 L9 7 M11 14 L17 17 M15 11.5 L14 6.5 M8 28 L20 22 M14 25 L19 29 M14 25 L11 31' stroke-width='0.85' stroke-opacity='0.65'/%3E%3Cpath d='M2 8 L10 3 L14 6 M18 3 L24 9 L21 15' stroke-width='0.65' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52' fill='none'%3E%3Cg stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M48 18 L34 10 M41 14 L43 7 M41 14 L35 17 M37 11.5 L38 6.5 M44 28 L32 22 M38 25 L33 29 M38 25 L41 31' stroke-width='0.85' stroke-opacity='0.65'/%3E%3Cpath d='M50 8 L42 3 L38 6 M34 3 L28 9 L31 15' stroke-width='0.65' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52' fill='none'%3E%3Cg stroke='%23e0f4ff' stroke-linecap='round'%3E%3Cpath d='M4 34 L19 42 M11 38 L8 45 M11 38 L17 35 M16 40.5 L15 46 M10 24 L20 31' stroke-width='0.8' stroke-opacity='0.58'/%3E%3Cpath d='M2 44 L11 49 L16 45' stroke-width='0.65' stroke-opacity='0.42'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52' fill='none'%3E%3Cg stroke='%23e0f4ff' stroke-linecap='round'%3E%3Cpath d='M48 34 L33 42 M41 38 L44 45 M41 38 L35 35 M36 40.5 L37 46 M42 24 L32 31' stroke-width='0.8' stroke-opacity='0.58'/%3E%3Cpath d='M50 44 L41 49 L36 45' stroke-width='0.65' stroke-opacity='0.42'/%3E%3C/g%3E%3C/svg%3E");
+    background-position:
+      top left,
+      top right,
+      bottom left,
+      bottom right;
+    background-repeat: no-repeat;
+  }
+
+  /* Interactive Frozen Button with cursor-tracking icy specular sheen */
+  .frozen-btn {
+    background-image:
+      radial-gradient(
+        150px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.34),
+        rgba(195, 236, 255, 0.12) 48%,
+        transparent 75%
+      ),
+      linear-gradient(
+        155deg,
+        var(--frost-bg-top) 0%,
+        var(--frost-bg-mid) 48%,
+        var(--frost-bg-bottom) 100%
+      );
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
+      border-color 0.22s ease,
+      filter 0.22s ease;
+  }
+
+  .frozen-btn:hover {
+    transform: translate3d(0, -1px, 0);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      inset 0 1.5px 3px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -3px 12px 0 rgba(120, 210, 255, 0.48),
+      inset 0 0 26px 3px rgba(220, 246, 255, 0.28),
+      0 18px 40px -12px rgba(28, 120, 190, 0.45);
+  }
+
+  .frozen-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Layer 5: Elevated thicker frosted oval ice-pill for active tabs/selected buttons */
+  .frozen-pill-active {
+    background: radial-gradient(
+      115% 105% at 50% 16%,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(208, 238, 255, 0.34) 52%,
+      rgba(138, 202, 242, 0.3) 100%
+    );
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+      inset 0 -2px 8px rgba(105, 198, 255, 0.42),
+      0 4px 16px -4px rgba(10, 35, 65, 0.48);
+  }
+
+  /* Graceful fallback when backdrop-filter is unsupported */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .frozen-surface {
+      background-image: linear-gradient(
+        155deg,
+        rgba(46, 82, 114, 0.92) 0%,
+        rgba(28, 56, 84, 0.94) 50%,
+        rgba(18, 40, 64, 0.96) 100%
+      );
+    }
+
+    .frozen-frost-light {
+      background-image: linear-gradient(
+        155deg,
+        rgba(24, 42, 62, 0.92) 0%,
+        rgba(14, 26, 42, 0.95) 100%
+      );
+    }
+  }
 }
 
 /* Animated rotating conic-gradient border via CSS @property */
@@ -147,36 +289,35 @@
   opacity: 0.95;
 }
 
-/* Subtle conic highlight border for featured app cards */
-.cosmic-conic-card::before {
-  content: '';
+/* Subtle conic highlight ring for featured app cards (uses dedicated span so ::before stays free for micro-frost grain) */
+.cosmic-conic-ring {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: 1.5px;
   background: conic-gradient(
     from var(--angle),
-    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(255, 255, 255, 0.08) 0deg,
     var(--card-accent, #38bdf8) 70deg,
-    rgba(255, 255, 255, 0.35) 110deg,
-    rgba(168, 85, 247, 0.55) 160deg,
-    rgba(255, 255, 255, 0.06) 240deg,
-    rgba(255, 255, 255, 0.06) 360deg
+    rgba(255, 255, 255, 0.55) 110deg,
+    rgba(168, 85, 247, 0.6) 160deg,
+    rgba(255, 255, 255, 0.08) 240deg,
+    rgba(255, 255, 255, 0.08) 360deg
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.42;
+  opacity: 0.48;
   animation: cosmic-spin 9s linear infinite;
   transition: opacity 0.35s ease;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
-.cosmic-conic-card:hover::before {
-  opacity: 0.85;
+.group:hover .cosmic-conic-ring {
+  opacity: 0.9;
 }
 
 /* Pointer/touch radial spotlight glow tracking --x and --y */
@@ -317,7 +458,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cosmic-conic-btn::before,
   .cosmic-conic-btn::after,
-  .cosmic-conic-card::before,
+  .cosmic-conic-ring,
   .aurora-orb-a,
   .aurora-orb-b,
   .cosmic-shimmer::after,

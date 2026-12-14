@@ -6,12 +6,13 @@ import { Sparkles } from 'lucide-react';
 import { CATALOG_URL } from '../config';
 import type { AppPlatform, CosmicApp } from '../types/app';
 import { AppCard } from './AppCard';
+import { FrozenCard, FrozenNavBar, type FrozenNavItem } from './ui/frozen';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export type CategoryFilter = 'all' | 'mobile' | 'tv' | 'web';
 
-const FILTER_TABS: { id: CategoryFilter; label: string }[] = [
+const FILTER_TABS: FrozenNavItem<CategoryFilter>[] = [
   { id: 'all', label: 'All' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'tv', label: 'Android TV' },
@@ -108,7 +109,7 @@ export function AppsSection({ onSelectApp }: AppsSectionProps) {
       ref={sectionRef}
       className="relative mx-auto w-full max-w-6xl px-5 pb-28 pt-20 sm:px-8 sm:pb-32 sm:pt-28"
     >
-      {/* Section Header + Category Filter Pills */}
+      {/* Section Header + Frozen Glass Category Filter Pills */}
       <div className="mb-10 flex flex-col items-start justify-between gap-6 sm:mb-12 md:flex-row md:items-end">
         <div className="overflow-hidden py-1">
           <h2
@@ -119,64 +120,40 @@ export function AppsSection({ onSelectApp }: AppsSectionProps) {
           </h2>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter apps by platform"
-          className="liquid-glass-pill flex max-w-full flex-wrap items-center gap-1 rounded-full p-1.5"
-        >
-          {FILTER_TABS.map((tab) => {
-            const isSelected = activeFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveFilter(tab.id)}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/75 sm:px-4 sm:text-sm ${
-                  isSelected ? 'text-white' : 'text-slate-300/75 hover:text-white'
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="apps-category-pill"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 420,
-                      damping: 32,
-                      mass: 0.8,
-                    }}
-                    className="absolute inset-0 rounded-full border border-white/15 bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <FrozenNavBar
+          items={FILTER_TABS}
+          activeId={activeFilter}
+          onSelect={setActiveFilter}
+          roleType="tablist"
+          ariaLabel="Filter apps by platform"
+          layoutId="apps-category-pill"
+          frost="medium"
+          crystals={true}
+        />
       </div>
 
       {/* Loading Shimmer State */}
       {loading && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((skeleton) => (
-            <div
+            <FrozenCard
               key={skeleton}
-              className="liquid-glass cosmic-shimmer relative h-72 overflow-hidden rounded-[26px] p-6"
+              frost="light"
+              crystals={true}
+              className="cosmic-shimmer h-72 p-6"
             >
-              <div className="flex items-start justify-between">
-                <div className="h-12 w-12 rounded-2xl bg-white/[0.06]" />
-                <div className="h-6 w-24 rounded-full bg-white/[0.06]" />
+              <div className="relative z-10 flex items-start justify-between">
+                <div className="h-12 w-12 rounded-2xl bg-white/15" />
+                <div className="h-6 w-24 rounded-full bg-white/15" />
               </div>
-              <div className="mt-6 h-6 w-2/3 rounded-lg bg-white/[0.06]" />
-              <div className="mt-3 h-4 w-full rounded-lg bg-white/[0.04]" />
-              <div className="mt-2 h-4 w-4/5 rounded-lg bg-white/[0.04]" />
-              <div className="mt-12 flex gap-2.5">
-                <div className="h-10 flex-1 rounded-full bg-white/[0.06]" />
-                <div className="h-10 w-24 rounded-full bg-white/[0.04]" />
+              <div className="relative z-10 mt-6 h-6 w-2/3 rounded-lg bg-white/15" />
+              <div className="relative z-10 mt-3 h-4 w-full rounded-lg bg-white/10" />
+              <div className="relative z-10 mt-2 h-4 w-4/5 rounded-lg bg-white/10" />
+              <div className="relative z-10 mt-12 flex gap-2.5">
+                <div className="h-10 flex-1 rounded-full bg-white/15" />
+                <div className="h-10 w-24 rounded-full bg-white/10" />
               </div>
-            </div>
+            </FrozenCard>
           ))}
         </div>
       )}
@@ -205,14 +182,19 @@ export function AppsSection({ onSelectApp }: AppsSectionProps) {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="liquid-glass flex flex-col items-center justify-center rounded-[26px] px-6 py-16 text-center"
         >
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-sky-300">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <p className="font-display text-lg font-medium text-white">
-            New apps dropping soon.
-          </p>
+          <FrozenCard
+            frost="light"
+            crystals={true}
+            className="flex flex-col items-center justify-center px-6 py-16 text-center"
+          >
+            <div className="relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/35 bg-white/15 text-sky-100">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <p className="relative z-10 font-display text-lg font-medium text-white">
+              New apps dropping soon.
+            </p>
+          </FrozenCard>
         </motion.div>
       )}
     </section>
