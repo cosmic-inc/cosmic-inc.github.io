@@ -21,20 +21,31 @@
     color: #06223d;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
     background-color: #7cc6f8;
-    background-image:
-      radial-gradient(900px 560px at 16% 12%, rgba(255, 255, 255, 0.42), transparent 68%),
-      radial-gradient(820px 520px at 86% 24%, rgba(196, 236, 255, 0.46), transparent 65%),
-      radial-gradient(960px 640px at 50% 88%, rgba(52, 146, 224, 0.36), transparent 70%),
-      linear-gradient(180deg, #58aef0 0%, #8cd0fc 32%, #b5e3fe 60%, #7ec7f8 84%, #57acee 100%);
-    background-attachment: fixed;
     overflow-x: clip;
   }
+}
+
+/* Hardware-composited fixed light sky blue backdrop (no background-attachment: fixed scroll jank) */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background-color: #7cc6f8;
+  background-image:
+    radial-gradient(900px 560px at 16% 12%, rgba(255, 255, 255, 0.42), transparent 68%),
+    radial-gradient(820px 520px at 86% 24%, rgba(196, 236, 255, 0.46), transparent 65%),
+    radial-gradient(960px 640px at 50% 88%, rgba(52, 146, 224, 0.36), transparent 70%),
+    linear-gradient(180deg, #58aef0 0%, #8cd0fc 32%, #b5e3fe 60%, #7ec7f8 84%, #57acee 100%);
 }
 
 /* Smooth custom scrollbar */
@@ -61,9 +72,9 @@
 @layer components {
   .frozen-surface {
     --frost-bg-top: rgba(235, 248, 255, 0.35);
-    --frost-bg-mid: rgba(74, 152, 210, 0.34);
-    --frost-bg-bottom: rgba(48, 124, 186, 0.38);
-    --frost-blur: 18px;
+    --frost-bg-mid: rgba(74, 152, 210, 0.38);
+    --frost-bg-bottom: rgba(48, 124, 186, 0.44);
+    --frost-blur: 12px;
     --frost-border: rgba(255, 255, 255, 0.8);
     --frost-shadow-top: rgba(255, 255, 255, 0.88);
     --frost-shadow-bottom: rgba(135, 214, 255, 0.45);
@@ -81,21 +92,48 @@
       var(--frost-bg-mid) 48%,
       var(--frost-bg-bottom) 100%
     );
-    backdrop-filter: blur(var(--frost-blur)) saturate(165%) brightness(1.06);
-    -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(165%) brightness(1.06);
+    backdrop-filter: blur(var(--frost-blur)) saturate(150%) brightness(1.05);
+    -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(150%) brightness(1.05);
     border: 1.5px solid var(--frost-border);
     box-shadow:
       inset 0 1.5px 2px 0 var(--frost-shadow-top),
       inset 0 -3px 10px 0 var(--frost-shadow-bottom),
       inset 0 0 22px 2px var(--frost-halo),
-      0 14px 34px -10px rgba(8, 48, 88, 0.38);
+      0 14px 34px -10px rgba(8, 48, 88, 0.36);
+  }
+
+  /* Avoid nested backdrop-filter passes inside already-frosted cards */
+  .frozen-no-blur {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Contain scrolling cards for 120 FPS mobile scroll */
+  .frozen-card-scroll {
+    contain: layout style paint;
+  }
+
+  @media (pointer: coarse) {
+    .frozen-card-scroll {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      --frost-bg-top: rgba(168, 216, 248, 0.42);
+      --frost-bg-mid: rgba(34, 96, 152, 0.68);
+      --frost-bg-bottom: rgba(18, 68, 120, 0.76);
+    }
+
+    .aurora-orb-a,
+    .aurora-orb-b {
+      animation: none;
+      will-change: auto;
+    }
   }
 
   .frozen-frost-light {
     --frost-bg-top: rgba(235, 248, 255, 0.24);
-    --frost-bg-mid: rgba(34, 96, 152, 0.44);
-    --frost-bg-bottom: rgba(20, 74, 128, 0.48);
-    --frost-blur: 16px;
+    --frost-bg-mid: rgba(34, 96, 152, 0.48);
+    --frost-bg-bottom: rgba(20, 74, 128, 0.54);
+    --frost-blur: 10px;
     --frost-border: rgba(255, 255, 255, 0.68);
     --frost-shadow-top: rgba(255, 255, 255, 0.78);
     --frost-shadow-bottom: rgba(125, 210, 255, 0.34);
@@ -104,46 +142,47 @@
 
   .frozen-frost-medium {
     --frost-bg-top: rgba(235, 248, 255, 0.35);
-    --frost-bg-mid: rgba(74, 152, 210, 0.34);
-    --frost-bg-bottom: rgba(48, 124, 186, 0.38);
-    --frost-blur: 18px;
+    --frost-bg-mid: rgba(74, 152, 210, 0.38);
+    --frost-bg-bottom: rgba(48, 124, 186, 0.44);
+    --frost-blur: 12px;
     --frost-border: rgba(255, 255, 255, 0.8);
   }
 
   .frozen-frost-heavy {
     --frost-bg-top: rgba(242, 251, 255, 0.42);
-    --frost-bg-mid: rgba(52, 132, 194, 0.44);
-    --frost-bg-bottom: rgba(28, 102, 168, 0.48);
-    --frost-blur: 22px;
+    --frost-bg-mid: rgba(52, 132, 194, 0.48);
+    --frost-bg-bottom: rgba(28, 102, 168, 0.54);
+    --frost-blur: 14px;
     --frost-border: rgba(255, 255, 255, 0.9);
     --frost-shadow-top: rgba(255, 255, 255, 0.94);
     --frost-shadow-bottom: rgba(135, 218, 255, 0.5);
     --frost-halo: rgba(225, 248, 255, 0.28);
   }
 
-  /* Layer 3: Micro-Frost Surface Grain (inline SVG feTurbulence fractal noise) */
+  /* Layer 3: Lightweight GPU-friendly Micro-Frost Surface Grain (no expensive SVG filter rasterization) */
   .frozen-surface::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    mix-blend-mode: overlay;
-    opacity: 0.28;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23fg)' opacity='0.9'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
+    opacity: 0.2;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.55) 0.75px, transparent 0.75px),
+      radial-gradient(rgba(210, 242, 255, 0.4) 0.75px, transparent 0.75px);
+    background-position: 0 0, 3px 3px;
+    background-size: 6px 6px;
     z-index: 1;
   }
 
-  /* Layer 4: Edge Ice Crystals & Frost Cracks anchored to corners */
+  /* Layer 4: Edge Ice Crystals & Frost Cracks anchored to corners (no blend-mode framebuffer readback) */
   .frozen-crystals::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    mix-blend-mode: screen;
-    opacity: 0.78;
+    opacity: 0.72;
     z-index: 2;
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52' fill='none'%3E%3Cg stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M4 18 L18 10 M11 14 L9 7 M11 14 L17 17 M15 11.5 L14 6.5 M8 28 L20 22 M14 25 L19 29 M14 25 L11 31' stroke-width='0.85' stroke-opacity='0.65'/%3E%3Cpath d='M2 8 L10 3 L14 6 M18 3 L24 9 L21 15' stroke-width='0.65' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E"),
@@ -270,21 +309,16 @@
 .cosmic-conic-btn::after {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: -6px;
   border-radius: inherit;
-  background: conic-gradient(
-    from var(--angle),
-    transparent 0deg,
-    rgba(56, 189, 248, 0.28) 65deg,
-    rgba(255, 255, 255, 0.24) 105deg,
-    rgba(168, 85, 247, 0.28) 160deg,
-    transparent 230deg,
-    transparent 360deg
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(56, 189, 248, 0.24) 52%,
+    transparent 75%
   );
-  filter: blur(14px);
-  opacity: 0.65;
-  animation: cosmic-spin 5.5s linear infinite;
-  transition: opacity 0.3s ease;
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
   pointer-events: none;
   z-index: -1;
 }
@@ -293,29 +327,25 @@
   opacity: 0.95;
 }
 
-/* Subtle conic highlight ring for featured app cards (uses dedicated span so ::before stays free for micro-frost grain) */
+/* Subtle highlight ring for featured app cards */
 .cosmic-conic-ring {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(
-    from var(--angle),
-    rgba(255, 255, 255, 0.08) 0deg,
-    var(--card-accent, #38bdf8) 70deg,
-    rgba(255, 255, 255, 0.55) 110deg,
-    rgba(168, 85, 247, 0.6) 160deg,
-    rgba(255, 255, 255, 0.08) 240deg,
-    rgba(255, 255, 255, 0.08) 360deg
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    var(--card-accent, #38bdf8) 45%,
+    rgba(168, 85, 247, 0.5) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.48;
-  animation: cosmic-spin 9s linear infinite;
-  transition: opacity 0.35s ease;
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
   pointer-events: none;
   z-index: 4;
 }

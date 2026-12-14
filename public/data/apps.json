@@ -1,59 +1,60 @@
 [
   {
-    "id": "cosmic-pulse",
-    "name": "Cosmic Pulse",
-    "tagline": "Zero-latency mobile utility hub with adaptive gesture controls.",
-    "description": "Cosmic Pulse brings flagship speed and clean dark-mode ergonomics to Android devices. Built from the ground up with hardware-accelerated transitions, offline-first caching, and zero background bloat.",
-    "version": "v1.4.0",
-    "platform": "mobile",
+    "id": "radeox-browser",
+    "name": "Radeox Browser",
+    "tagline": "4-Core Modular GeckoView 162 browser for Android Mobile & TV.",
+    "description": "Radeox Browser combines a 4-Core Modular Architecture (RenderCore, ShieldCore, TurboIO, ShellUI) with next-gen GeckoView 162, Rust Tokio + DoH networking, sub-millisecond ad/tracker blocking, RADEOX Beam LAN sharing, and full Android TV D-pad support.",
+    "version": "v0.8.2",
+    "platform": "universal",
     "accentColor": "#38bdf8",
-    "iconType": "sparkles",
-    "githubReleaseUrl": "https://github.com/cosmic-inc/cosmic-pulse/releases/latest",
-    "fileSize": "14.2 MB",
+    "iconType": "globe",
+    "githubReleaseUrl": "https://github.com/cosmic-inc/radeox-releases/releases/latest",
+    "fileSize": "94.5 MB+",
     "releaseNotes": [
-      "Rebuilt motion engine for 120Hz OLED displays",
-      "Added adaptive gesture bar and haptic feedback presets",
-      "Reduced cold launch time by 42% across Android 13–15"
+      "4-Core Modular Architecture with Live Core Health Dashboard in Settings",
+      "Next-Gen GeckoView 162 with WebRender GPU acceleration & HTTP/3 (QUIC)",
+      "Rust Native Core with 32-thread work-stealing downloader & DoH DNS cache",
+      "Available as arm64-v8a (94.5 MB), armeabi-v7a (91.3 MB), and Universal APK"
     ],
     "featured": true,
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-12"
   },
   {
-    "id": "cosmic-theatre",
-    "name": "Cosmic Theatre",
-    "tagline": "Leanback 10-foot cinema interface engineered for Android TV.",
-    "description": "Designed specifically for living room displays and D-pad navigation, Cosmic Theatre delivers razor-sharp 4K HDR playback, instant frame-rate matching, and a distraction-free obsidian UI.",
-    "version": "v2.1.0",
-    "platform": "tv",
-    "accentColor": "#a855f7",
-    "iconType": "layers",
-    "githubReleaseUrl": "https://github.com/cosmic-inc/cosmic-theatre/releases/latest",
-    "fileSize": "18.8 MB",
-    "releaseNotes": [
-      "Instant D-pad focus engine with zero frame drops",
-      "Added automatic refresh-rate switching for 24fps and 60fps streams",
-      "Refined spatial glass overlays for 4K TV panels"
-    ],
-    "featured": true,
-    "updatedAt": "2026-11-29"
-  },
-  {
-    "id": "cosmic-deck",
-    "name": "Cosmic Deck",
-    "tagline": "Keyboard-first workspace launcher and instant web command palette.",
-    "description": "Cosmic Deck runs directly in any modern browser with instant local persistence. Organize workspaces, launch deep links, and navigate workflows at the speed of thought without installing heavy desktop clients.",
-    "version": "v1.1.2",
+    "id": "xo-origin",
+    "name": "XO Origin",
+    "tagline": "Hardware-adaptive 2D WebGL2 Game Engine & AI Studio for Mobile & TV.",
+    "description": "Zero-crash, ultra-lightweight 2D WebGL2 game engine and visual studio built for mobile touchscreens and Android TV. Create, preview, and play directly in the browser with instant hardware adaptation.",
+    "version": "v1.0.0-alpha",
     "platform": "web",
     "accentColor": "#6366f1",
-    "iconType": "terminal",
-    "githubReleaseUrl": "https://github.com/cosmic-inc/cosmic-deck/releases/latest",
+    "iconType": "sparkles",
+    "githubReleaseUrl": "https://cosmic-inc.github.io/xo-origin/",
     "fileSize": "Web App",
     "releaseNotes": [
-      "Added sub-millisecond fuzzy command search",
-      "Offline PWA caching with instant state sync",
-      "Full keyboard shortcut customization and export"
+      "Zero-crash hardware-adaptive 2D WebGL2 rendering pipeline",
+      "Built-in AI Studio workflow tailored for mobile touch & D-pad controls",
+      "Runs directly in browser via GitHub Pages with instant launch"
+    ],
+    "featured": true,
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "radiant-ascent",
+    "name": "Radiant Ascent",
+    "tagline": "2.5D Action-Platformer Android game built with Godot 4.3+.",
+    "description": "A fast-paced 2.5D action-platformer crafted by cosmic.inc for Android devices (optimized even for 1GB–2GB RAM phones), featuring 3-hit melee combos, shadow dash i-frames, wall jumps, and procedural 3D/UI pipelines.",
+    "version": "Stage 1",
+    "platform": "mobile",
+    "accentColor": "#a855f7",
+    "iconType": "gamepad",
+    "githubReleaseUrl": "https://github.com/cosmic-inc/Radiant-Ascent/releases",
+    "fileSize": "Android APK",
+    "releaseNotes": [
+      "Stage 1 — Level 1 (The Luminous Wilds) with 12 distance-culled ChunkZones",
+      "Double jump, coyote time, wall slide/jump, Shadow Dash & Energy Blade",
+      "Automated Godot 4.3 headless Android APK build pipeline"
     ],
     "featured": false,
-    "updatedAt": "2026-11-18"
+    "updatedAt": "2026-12-06"
   }
 ]

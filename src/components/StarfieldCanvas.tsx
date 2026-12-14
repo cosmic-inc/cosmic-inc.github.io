@@ -45,16 +45,16 @@ export function StarfieldCanvas() {
 
     const initStars = () => {
       const area = width * height;
-      const count = Math.min(130, Math.max(55, Math.floor(area / 12500)));
+      const count = Math.min(45, Math.max(24, Math.floor(area / 26000)));
       stars = Array.from({ length: count }, () => {
         const z = 0.25 + Math.random() * 0.75;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
           z,
-          radius: (0.55 + Math.random() * 1.15) * (0.6 + z * 0.55),
-          baseAlpha: 0.25 + Math.random() * 0.65,
-          twinkleSpeed: 0.6 + Math.random() * 1.6,
+          radius: (0.6 + Math.random() * 1.1) * (0.6 + z * 0.5),
+          baseAlpha: 0.28 + Math.random() * 0.55,
+          twinkleSpeed: 0.6 + Math.random() * 1.4,
           twinklePhase: Math.random() * Math.PI * 2,
           color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
         };
@@ -65,7 +65,8 @@ export function StarfieldCanvas() {
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+      dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -139,12 +140,8 @@ export function StarfieldCanvas() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      updatePointer(e.clientX, e.clientY);
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.pointerType === 'mouse') {
+        updatePointer(e.clientX, e.clientY);
       }
     };
 
@@ -185,7 +182,6 @@ export function StarfieldCanvas() {
 
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
     reducedMotionQuery.addEventListener('change', onReducedMotionChange);
 
@@ -194,7 +190,6 @@ export function StarfieldCanvas() {
       observer.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('touchmove', onTouchMove);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       reducedMotionQuery.removeEventListener('change', onReducedMotionChange);
     };

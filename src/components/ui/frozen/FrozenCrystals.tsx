@@ -13,7 +13,7 @@ export function FrozenCrystals({ subtle = false }: FrozenCrystalsProps) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] mix-blend-screen z-[2] ${opacityClass}`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] z-[2] ${opacityClass}`}
     >
       {/* Top-left dendritic frost crystal & hairline ice crack */}
       <svg

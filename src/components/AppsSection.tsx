@@ -160,10 +160,7 @@ export function AppsSection({ onSelectApp }: AppsSectionProps) {
 
       {/* Apps Grid */}
       {!loading && filteredApps.length > 0 && (
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredApps.map((app, index) => (
               <AppCard
@@ -174,7 +171,7 @@ export function AppsSection({ onSelectApp }: AppsSectionProps) {
               />
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       )}
 
       {/* Graceful Empty State */}

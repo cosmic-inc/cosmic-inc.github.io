@@ -19,13 +19,16 @@ export function App() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    // Keep native hardware-composited momentum scrolling on touchscreens for zero-lag flicks
+    if (prefersReduced || !isFinePointer) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      syncTouch: false,
     });
 
     lenisRef.current = lenis;
@@ -99,6 +102,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen text-[#06223d]">
+        <div aria-hidden="true" className="sky-backdrop" />
         <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
         <main>
