@@ -2,19 +2,22 @@
   {
     "id": "radeox-browser",
     "name": "Radeox Browser",
-    "tagline": "4-Core Modular GeckoView 162 browser for Android Mobile & TV.",
-    "description": "Radeox Browser combines a 4-Core Modular Architecture (RenderCore, ShieldCore, TurboIO, ShellUI) with next-gen GeckoView 162, Rust Tokio + DoH networking, sub-millisecond ad/tracker blocking, RADEOX Beam LAN sharing, and full Android TV D-pad support.",
+    "tagline": "Unified Android Mobile + Android TV spatial browser powered by GeckoView 162 & Rust Core.",
+    "description": "Radeox Browser is a unified Android Mobile + Android TV spatial browser powered by Mozilla GeckoView 162 (WebRender GPU Acceleration), Jetpack Compose (Material 3), a 4-Core Modular Architecture (RenderCore, ShieldCore, TurboIO, ShellUI), and a Native Rust Security & URL Core with Room SQLite.",
     "version": "v0.8.2",
     "platform": "universal",
-    "accentColor": "#38bdf8",
+    "accentColor": "#f59e0b",
     "iconType": "globe",
+    "iconUrl": "./assets/logos/radeox-logo.jpg",
     "githubReleaseUrl": "https://github.com/cosmic-inc/radeox-releases/releases/latest",
     "fileSize": "94.5 MB+",
     "releaseNotes": [
-      "4-Core Modular Architecture with Live Core Health Dashboard in Settings",
-      "Next-Gen GeckoView 162 with WebRender GPU acceleration & HTTP/3 (QUIC)",
-      "Rust Native Core with 32-thread work-stealing downloader & DoH DNS cache",
-      "Available as arm64-v8a (94.5 MB), armeabi-v7a (91.3 MB), and Universal APK"
+      "4-Core Modular Architecture (Radeox-RenderCore, ShieldCore, TurboIO, ShellUI) with Live Core Health Dashboard in Settings",
+      "Next-Gen GeckoView 162 with WebRender GPU acceleration, HTTP/3 (QUIC), Global Privacy Control (GPC), and Auto Background Tab Freeze",
+      "Silent Rust Antivirus & Privacy Shield (Tokio + Aho-Corasick + DoH LRU DNS cache) with sub-millisecond tracker/scam blocking",
+      "32-Thread Dynamic Work-Stealing Downloader with 256 KB buffered write_all_at, streaming SHA-256 verification, and Download Manager",
+      "Extension Studio (.xpi/AMO & .crx/CWS with ShieldCore verification), RADEOX Beam Phone <-> TV LAN sharing, and 50/50 TV Split-Screen",
+      "Unified Media Suite (MX-style Video Player, Image Viewer/Editor, Audio Player, Web Video Sniffer) & In-App GitHub OTA Auto-Updater"
     ],
     "featured": true,
     "updatedAt": "2026-12-12"
@@ -22,39 +25,24 @@
   {
     "id": "xo-origin",
     "name": "XO Origin",
-    "tagline": "Hardware-adaptive 2D WebGL2 Game Engine & AI Studio for Mobile & TV.",
-    "description": "Zero-crash, ultra-lightweight 2D WebGL2 game engine and visual studio built for mobile touchscreens and Android TV. Create, preview, and play directly in the browser with instant hardware adaptation.",
+    "tagline": "6-Core direct-coding 2D Web Game Engine with 50/50 Split-Screen IDE & WebGPU/WebGL2.",
+    "description": "100% direct-coding 2D Game Engine running in the browser with a mobile-first 50/50 Split-Screen IDE, WebGPU + WebGL2 rendering, code-driven procedural assets, and Zero-Copy Wasm execution for HTML / JavaScript, Rust + Wasm, and C++ + Wasm.",
     "version": "v1.0.0-alpha",
     "platform": "web",
-    "accentColor": "#6366f1",
+    "accentColor": "#00f0ff",
     "iconType": "sparkles",
-    "githubReleaseUrl": "https://cosmic-inc.github.io/xo-origin/",
-    "fileSize": "Web App",
+    "iconUrl": "./assets/logos/xo-logo.svg",
+    "githubReleaseUrl": "https://github.com/cosmic-inc/xo-origin",
+    "liveUrl": "https://cosmic-inc.github.io/xo-origin/",
+    "fileSize": "Web IDE",
     "releaseNotes": [
-      "Zero-crash hardware-adaptive 2D WebGL2 rendering pipeline",
-      "Built-in AI Studio workflow tailored for mobile touch & D-pad controls",
-      "Runs directly in browser via GitHub Pages with instant launch"
+      "Graphics Core: Vulkan/wgpu abstraction (WebGPUBackend + WebGL2Backend fallback), 16,384-quad instanced rendering, SDF shapes, 2D lights & raycast shadows, Bloom/CAS/ACES PostFX",
+      "Physics Core: Fixed-timestep accumulator (60Hz/120Hz), O(1) SpatialHashGrid broad-phase, AABB/Circle/Convex Polygon SAT solver, Coyote Time & raycast()",
+      "Procedural Asset Hub: 100% code-driven sprite-script, pixel-matrix, shader-tex, and synth-sfx auto-baked into GPU Texture Atlas",
+      "Languages Core: HTML/JS, Rust + Wasm, and C++ + Wasm sharing a Zero-Copy TypedArray / Wasm Linear Memory Command Buffer",
+      "Runtime & Workspace: 50/50 Split-Screen IDE, ObjectPool, AudioCore, InputCore (touch gestures, virtual joystick, gamepad, Android TV D-Pad), and GitHub push"
     ],
     "featured": true,
-    "updatedAt": "2026-12-12"
-  },
-  {
-    "id": "radiant-ascent",
-    "name": "Radiant Ascent",
-    "tagline": "2.5D Action-Platformer Android game built with Godot 4.3+.",
-    "description": "A fast-paced 2.5D action-platformer crafted by cosmic.inc for Android devices (optimized even for 1GB–2GB RAM phones), featuring 3-hit melee combos, shadow dash i-frames, wall jumps, and procedural 3D/UI pipelines.",
-    "version": "Stage 1",
-    "platform": "mobile",
-    "accentColor": "#a855f7",
-    "iconType": "gamepad",
-    "githubReleaseUrl": "https://github.com/cosmic-inc/Radiant-Ascent/releases",
-    "fileSize": "Android APK",
-    "releaseNotes": [
-      "Stage 1 — Level 1 (The Luminous Wilds) with 12 distance-culled ChunkZones",
-      "Double jump, coyote time, wall slide/jump, Shadow Dash & Energy Blade",
-      "Automated Godot 4.3 headless Android APK build pipeline"
-    ],
-    "featured": false,
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-07"
   }
 ]

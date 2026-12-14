@@ -92,9 +92,10 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
       }}
       onPointerLeave={resetInteraction}
       onPointerCancel={resetInteraction}
+      onClick={() => onSelectDetails(app)}
       data-spotlight={spotlightActive ? 'true' : 'false'}
       style={cardStyle}
-      className="spotlight-card frozen-surface frozen-frost-light frozen-card-scroll group flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-6"
+      className="spotlight-card frozen-surface frozen-frost-light frozen-card-scroll group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-6"
     >
       {/* Frozen Glass edge ice crystals & featured conic halo */}
       <FrozenCrystals subtle />
@@ -157,6 +158,7 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             whileTap={{ scale: 0.96 }}
+            onClick={(e) => e.stopPropagation()}
             onPointerMove={handleActionPointerMove}
             onPointerLeave={handleActionPointerLeave}
             className="frozen-surface frozen-btn frozen-crystals frozen-frost-medium frozen-no-blur relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-4 py-2.5 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/90 sm:text-sm"
@@ -165,7 +167,9 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
             }}
           >
             <Download className="relative z-10 h-3.5 w-3.5 shrink-0" />
-            <span className="relative z-10">Download</span>
+            <span className="relative z-10">
+              {app.platform === 'web' ? 'Open Repo' : 'Download'}
+            </span>
             <ArrowUpRight className="relative z-10 h-3.5 w-3.5 shrink-0 opacity-85" />
           </motion.a>
 
@@ -173,7 +177,10 @@ export function AppCard({ app, index, onSelectDetails }: AppCardProps) {
             frost="light"
             crystals={false}
             variant="pill"
-            onClick={() => onSelectDetails(app)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectDetails(app);
+            }}
             icon={<Info className="h-3.5 w-3.5 shrink-0 opacity-90" />}
             className="frozen-no-blur px-3.5 py-2.5 text-xs sm:text-sm"
           >

@@ -147,12 +147,12 @@ export function AppDetailModal({ app, onClose }: AppDetailModalProps) {
               {app.description}
             </p>
 
-            {/* Release Notes */}
+            {/* Release / README Details */}
             {app.releaseNotes.length > 0 && (
               <div className="relative z-10 mt-6 rounded-2xl border border-white/25 bg-white/[0.08] p-4">
                 <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sky-50">
                   <Sparkles className="h-3.5 w-3.5" style={{ color: app.accentColor }} />
-                  <span>Release Notes</span>
+                  <span>Overview &amp; Highlights</span>
                 </div>
                 <ul className="space-y-2">
                   {app.releaseNotes.map((note, idx) => (
@@ -172,7 +172,7 @@ export function AppDetailModal({ app, onClose }: AppDetailModalProps) {
               </div>
             )}
 
-            {/* Primary Download Action */}
+            {/* Primary Download / Repository Action + Optional Live Web IDE */}
             <div className="relative z-10 mt-6 flex flex-col gap-2.5 sm:flex-row">
               <motion.a
                 href={app.githubReleaseUrl}
@@ -190,9 +190,26 @@ export function AppDetailModal({ app, onClose }: AppDetailModalProps) {
                 }}
               >
                 <Download className="relative z-10 h-4 w-4" />
-                <span className="relative z-10">Download on GitHub</span>
+                <span className="relative z-10">
+                  {app.platform === 'web' ? 'GitHub Repository' : 'Download Latest Release'}
+                </span>
                 <ArrowUpRight className="relative z-10 h-4 w-4 opacity-85" />
               </motion.a>
+
+              {app.liveUrl && (
+                <motion.a
+                  href={app.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={{ scale: 0.97 }}
+                  onPointerMove={handleLinkPointerMove}
+                  onPointerLeave={handleLinkPointerLeave}
+                  className="frozen-surface frozen-btn frozen-crystals frozen-frost-medium relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/90"
+                >
+                  <span className="relative z-10">Launch Web IDE</span>
+                  <ArrowUpRight className="relative z-10 h-4 w-4 opacity-85" />
+                </motion.a>
+              )}
             </div>
             </div>
           </motion.div>

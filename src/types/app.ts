@@ -19,6 +19,7 @@ export interface CosmicApp {
   iconType: AppIconType;
   iconUrl?: string;
   githubReleaseUrl: string;
+  liveUrl?: string;
   fileSize?: string;
   releaseNotes: string[];
   featured?: boolean;

@@ -202,10 +202,11 @@ export function AppIcon({
       {showCustomImage ? (
         <img
           src={iconUrl}
-          alt={`${appName} icon`}
+          alt={`${appName} logo`}
           onError={() => setImgFailed(true)}
           className="relative z-10 h-full w-full object-cover"
           loading="lazy"
+          decoding="async"
         />
       ) : (
         <svg
